@@ -5,8 +5,8 @@ module Writexlsx
   class Worksheet
     #
     # Memory optimization mode, see Workbook#set_optimization. Each row is
-    # written to a temporary file as soon as a later row is started, so the
-    # cell table only holds the current row.
+    # written to a temporary file as soon as a later row is started and then
+    # released from the cell table, so the table only holds the current row.
     #
     module Optimization
       def optimization? # :nodoc:
@@ -33,8 +33,9 @@ module Writexlsx
       end
 
       #
-      # Write out the previous row as a single row with cells and reset the
-      # cell table. Spans are optional, so they aren't written in this mode.
+      # Write out the previous row as a single row with cells and release it
+      # from the cell table. Spans are optional, so they aren't written in this
+      # mode.
       #
       def write_single_row(current_row = 0)
         row_num = @previous_row

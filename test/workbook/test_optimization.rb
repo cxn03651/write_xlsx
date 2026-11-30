@@ -40,13 +40,16 @@ class TestOptimization < Minitest::Test
     workbook  = WriteXLSX.new(StringIO.new, optimization: true)
     worksheet = workbook.add_worksheet
 
+    cell_data_store = worksheet.instance_variable_get(:@cell_data_store)
     worksheet.write('A1', 'Foo')
     worksheet.write('A2', 'Bar')
     worksheet.write('B2', 123)
-    cell_data_store = worksheet.instance_variable_get(:@cell_data_store)
 
+    # The written row is released, the store itself is reused.
+    assert_same(cell_data_store, worksheet.instance_variable_get(:@cell_data_store))
     assert_nil(cell_data_store[0])
     refute_nil(cell_data_store[1])
+    assert_equal([1], cell_data_store.each_row.map { |row_num, _row_data| row_num })
     assert_empty(workbook.shared_strings)
 
     workbook.close
