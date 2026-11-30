@@ -25,6 +25,10 @@ module Writexlsx
         @table[row][col] = cell_data
       end
 
+      def delete_row(row)
+        @table[row] = nil
+      end
+
       def fetch(row, col)
         return nil unless @table[row]
 

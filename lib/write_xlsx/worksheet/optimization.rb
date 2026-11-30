@@ -51,7 +51,9 @@ module Writexlsx
           write_empty_row(row_num, nil, *@set_rows[row_num])
         end
 
-        @cell_data_store = CellDataStore.new
+        # A new CellDataStore would allocate an Array of row_num elements for
+        # every row, so release the written row instead.
+        @cell_data_store.delete_row(row_num)
       end
 
       #
