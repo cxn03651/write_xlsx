@@ -71,6 +71,7 @@ module Writexlsx
     attr_reader :embedded_image_indexes         # :nodec:
     attr_reader :embedded_images                # :nodoc:
     attr_reader :embedded_descriptions          # :nodoc:
+    attr_reader :tempdir                        # :nodoc:
     attr_writer :has_embedded_descriptions      # :nodoc:
     attr_accessor :charts                       # :nodoc:
 
@@ -228,6 +229,9 @@ module Writexlsx
     end
 
     def set_tempdir(dir)
+      # Optimized worksheets create their row files in the tempdir.
+      raise "set_tempdir() must be called before add_worksheet() in optimization mode" if optimization? && !sheets.empty?
+
       @tempdir = dir.dup
     end
 

@@ -153,8 +153,6 @@ module Writexlsx
         end
       end
 
-      attr_reader :tempdir
-
       #
       # Sets the colour palette to the Excel defaults.
       #

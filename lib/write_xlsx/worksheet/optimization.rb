@@ -19,7 +19,9 @@ module Writexlsx
         @previous_row = 0
         return unless optimization?
 
-        @cell_data_file = Tempfile.new(['write_xlsx', '.xml'])
+        # The tempdir is the package directory, which only exists from close on.
+        FileUtils.mkdir_p(@workbook.tempdir)
+        @cell_data_file = Tempfile.new(['write_xlsx', '.xml'], @workbook.tempdir)
         @cell_data_file.binmode
         @writer = Package::XMLWriterSimple.new(@cell_data_file)
       end

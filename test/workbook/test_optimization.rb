@@ -108,4 +108,48 @@ class TestOptimization < Minitest::Test
 
     refute_path_exists(path)
   end
+
+  def test_temporary_file_is_created_in_the_tempdir
+    Dir.mktmpdir do |dir|
+      tempdir   = File.join(dir, 'package')
+      workbook  = WriteXLSX.new(StringIO.new, optimization: true, tempdir: tempdir)
+      worksheet = workbook.add_worksheet
+      worksheet.write('A1', 'Foo')
+
+      assert_equal(tempdir, File.dirname(worksheet.instance_variable_get(:@cell_data_file).path))
+
+      workbook.close
+
+      refute_path_exists(tempdir)
+    end
+  end
+
+  def test_temporary_file_is_not_packaged
+    io        = StringIO.new
+    workbook  = WriteXLSX.new(io, optimization: true)
+    worksheet = workbook.add_worksheet
+    worksheet.write('A1', 'Foo')
+    worksheet.write('A2', 'Bar')
+    workbook.close
+
+    entries = Zip::File.open_buffer(io.string).map(&:name)
+
+    assert_includes(entries, 'xl/worksheets/sheet1.xml')
+    assert_empty(entries.grep(/write_xlsx/))
+  end
+
+  def test_set_tempdir_after_add_worksheet
+    workbook = WriteXLSX.new(StringIO.new, optimization: true)
+    workbook.add_worksheet
+
+    assert_raises(RuntimeError) { workbook.set_tempdir(Dir.tmpdir) }
+  end
+
+  def test_set_tempdir_after_add_worksheet_without_optimization
+    workbook = WriteXLSX.new(StringIO.new)
+    workbook.add_worksheet
+    workbook.set_tempdir(Dir.tmpdir)
+
+    assert_equal(Dir.tmpdir, workbook.tempdir)
+  end
 end
