@@ -139,6 +139,9 @@ Style/IfUnlessModifier:
 Style/NumericLiterals:
   MinDigits: 10
 
+Style/OneClassPerFile:
+  Enabled: false
+
 Style/OptionalBooleanParameter:
   Enabled: false
 
