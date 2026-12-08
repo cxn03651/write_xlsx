@@ -1,5 +1,12 @@
 Change history of write_xlsx rubygem.
 
+2026-12-08 v1.15.3
+    Fix an issue where different control characters in the same shared
+    string were all escaped using the code point of the first control
+    character. (#134)
+
+    Remove the obsolete Style/OneClassPerFile setting from .rubocop.yml.
+
 2026-12-08 v1.15.2
     Add an opt-in optimization mode to reduce memory usage when writing
     large XLSX files. Enable it with `WriteXLSX.new(path, optimization: true)`
