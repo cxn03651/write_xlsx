@@ -1,5 +1,13 @@
 Change history of write_xlsx rubygem.
 
+2026-12-08 v1.15.2
+    Add an opt-in optimization mode to reduce memory usage when writing
+    large XLSX files. Enable it with `WriteXLSX.new(path, optimization: true)`
+    or call `workbook.set_optimization` before adding the first worksheet.
+    In this mode, write data in ascending row order. Flushed rows cannot
+    be modified, and `add_table` is unavailable. (#130, #131)
+    Thanks to @mgruner and @dai199.
+
 2026-09-16 v1.15.1
     fix multiline string formula misdetection
 
