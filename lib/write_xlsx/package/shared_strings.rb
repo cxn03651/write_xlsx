@@ -95,11 +95,8 @@ module Writexlsx
         string = string.gsub(/(_x[0-9a-fA-F]{4}_)/, '_x005F\1')
 
         # Convert control character to the _xHHHH_ escape.
-        if string =~ /([\x00-\x08\x0B-\x1F])/
-          string = string.gsub(
-            /([\x00-\x08\x0B-\x1F])/,
-            sprintf("_x%04X_", ::Regexp.last_match(1).ord)
-          )
+        string = string.gsub(/[\x00-\x08\x0B-\x1F]/) do |char|
+          sprintf("_x%04X_", char.ord)
         end
 
         # Convert character to \xC2\xxx or \xC3\xxx
