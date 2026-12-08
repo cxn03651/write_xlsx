@@ -109,33 +109,42 @@ class TestOptimization < Minitest::Test
     refute_path_exists(path)
   end
 
-  def test_temporary_file_is_created_in_the_tempdir
-    Dir.mktmpdir do |dir|
-      tempdir   = File.join(dir, 'package')
+  def test_temporary_file_is_created_in_the_work_dir_of_the_workbook
+    Dir.mktmpdir do |tempdir|
       workbook  = WriteXLSX.new(StringIO.new, optimization: true, tempdir: tempdir)
       worksheet = workbook.add_worksheet
-      worksheet.write('A1', 'Foo')
+      path      = worksheet.instance_variable_get(:@cell_data_file).path
 
-      assert_equal(tempdir, File.dirname(worksheet.instance_variable_get(:@cell_data_file).path))
+      assert_equal(workbook.work_dir, File.dirname(path))
+      assert_equal(tempdir, File.dirname(workbook.work_dir))
 
       workbook.close
 
-      refute_path_exists(tempdir)
+      assert_empty(Dir.children(tempdir))
     end
   end
 
-  def test_temporary_file_is_not_packaged
-    io        = StringIO.new
-    workbook  = WriteXLSX.new(io, optimization: true)
-    worksheet = workbook.add_worksheet
-    worksheet.write('A1', 'Foo')
-    worksheet.write('A2', 'Bar')
-    workbook.close
+  def test_workbooks_sharing_a_tempdir_keep_their_rows_apart
+    Dir.mktmpdir do |tempdir|
+      output_a   = StringIO.new
+      output_b   = StringIO.new
+      workbook_a = WriteXLSX.new(output_a, optimization: true, tempdir: tempdir)
+      workbook_b = WriteXLSX.new(output_b, optimization: true, tempdir: tempdir)
 
-    entries = Zip::File.open_buffer(io.string).map(&:name)
+      workbook_a.add_worksheet.write('A1', 'Workbook A')
+      worksheet_b = workbook_b.add_worksheet
+      worksheet_b.write('A1', 'Only in workbook B')
+      worksheet_b.write('A2', 'Flushes row 1')
 
-    assert_includes(entries, 'xl/worksheets/sheet1.xml')
-    assert_empty(entries.grep(/write_xlsx/))
+      workbook_a.close
+
+      assert_equal(['Workbook A'], inline_strings(output_a))
+
+      workbook_b.close
+
+      assert_equal(['Only in workbook B', 'Flushes row 1'], inline_strings(output_b))
+      assert_empty(Dir.children(tempdir))
+    end
   end
 
   def test_set_tempdir_after_add_worksheet
@@ -143,13 +152,18 @@ class TestOptimization < Minitest::Test
     workbook.add_worksheet
 
     assert_raises(RuntimeError) { workbook.set_tempdir(Dir.tmpdir) }
+
+    workbook.close
   end
 
-  def test_set_tempdir_after_add_worksheet_without_optimization
-    workbook = WriteXLSX.new(StringIO.new)
-    workbook.add_worksheet
-    workbook.set_tempdir(Dir.tmpdir)
+  private
 
-    assert_equal(Dir.tmpdir, workbook.tempdir)
+  def inline_strings(output)
+    Zip::File.open_buffer(output.string) do |zip|
+      assert_equal(['xl/worksheets/sheet1.xml'], zip.entries.map(&:name).grep(%r{\Axl/worksheets/}))
+      assert_empty(zip.entries.map(&:name).grep(/write_xlsx/))
+
+      return zip.read('xl/worksheets/sheet1.xml').scan(%r{<is><t>(.*?)</t></is>}).flatten
+    end
   end
 end
