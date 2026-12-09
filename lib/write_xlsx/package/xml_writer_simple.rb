@@ -92,14 +92,16 @@ module Writexlsx
       #
       def inline_string_element(data, attr)
         string = escape_control_characters(data)
+        t_attr = string =~ /\A\s|\s\Z/ ? ' xml:space="preserve"' : ''
+        io_write("<c#{key_vals(attr)}><is><t#{t_attr}>#{escape_data(string)}</t></is></c>")
+      end
 
-        # Write any rich strings without further tags.
-        if string =~ /^<r>/ && string =~ %r{</r>$}
-          io_write("<c#{key_vals(attr)}><is>#{string}</is></c>")
-        else
-          t_attr = string =~ /\A\s|\s\Z/ ? ' xml:space="preserve"' : ''
-          io_write("<c#{key_vals(attr)}><is><t#{t_attr}>#{escape_data(string)}</t></is></c>")
-        end
+      #
+      # Optimised tag writer for inline rich string <c> elements. The data is
+      # ready-made XML and written without further tags.
+      #
+      def inline_rich_string_element(data, attr)
+        io_write("<c#{key_vals(attr)}><is>#{escape_control_characters(data)}</is></c>")
       end
 
       #

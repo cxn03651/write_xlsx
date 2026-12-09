@@ -103,7 +103,7 @@ module Writexlsx
             string = @shared_strings.string(token[:sst_id])
 
             # Ignore rich strings for now. Deparse later if necessary.
-            if string =~ /^<r>/ && string =~ %r{</r>$}
+            if @shared_strings.rich_string?(token[:sst_id])
               ''
             else
               string

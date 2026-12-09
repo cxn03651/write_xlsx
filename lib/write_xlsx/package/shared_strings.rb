@@ -17,27 +17,39 @@ module Writexlsx
         @writer        = Package::XMLWriterSimple.new
         @strings       = [] # string table
         @strings_index = {} # string table index
+        @rich_strings_index = {} # rich string table index
+        @rich_indexes = {} # indexes of rich strings
         @count         = 0 # count
         @str_unique    = 0
       end
 
+      #
+      # Rich strings are stored as ready-made XML and written without escaping,
+      # so they are kept apart from plain strings, even ones with the same content.
+      #
       def index(string, params = {})
-        add(string) unless params[:only_query]
-        @strings_index[string]
+        add(string, params[:rich]) unless params[:only_query]
+        strings_index(params[:rich])[string]
       end
 
-      def add(string)
-        unless @strings_index[string]
+      def add(string, rich = false)
+        table = strings_index(rich)
+        unless table[string]
           str = string.frozen? ? string : string.freeze
           @strings << str
           @str_unique += 1
-          @strings_index[str] = @strings.size - 1
+          table[str] = @strings.size - 1
+          @rich_indexes[table[str]] = true if rich
         end
         @count += 1
       end
 
       def string(index)
         @strings[index]
+      end
+
+      def rich_string?(index)
+        @rich_indexes.key?(index)
       end
 
       def empty?
@@ -56,6 +68,10 @@ module Writexlsx
       end
 
       private
+
+      def strings_index(rich)
+        rich ? @rich_strings_index : @strings_index
+      end
 
       #
       # Write the <sst> element.
@@ -77,13 +93,13 @@ module Writexlsx
       # Write the sst string elements.
       #
       def write_sst_strings
-        @strings.each { |string| write_si(string) }
+        @strings.each_with_index { |string, index| write_si(string, rich_string?(index)) }
       end
 
       #
       # Write the <si> element.
       #
-      def write_si(string)
+      def write_si(string, rich = false)
         attributes = []
 
         # Excel escapes control characters with _xHHHH_ and also escapes any
@@ -106,7 +122,7 @@ module Writexlsx
         attributes << PRESERVE_SPACE_ATTRIBUTES if string =~ /\A\s|\s\Z/
 
         # Write any rich strings without further tags.
-        if string =~ /^<r>/ && string =~ %r{</r>$}
+        if rich
           @writer.si_rich_element(string)
         else
           @writer.si_element(string, attributes)

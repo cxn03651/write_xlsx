@@ -78,7 +78,7 @@ module Writexlsx
         attributes = cell_attributes(worksheet, row, row_name, col)
         if worksheet.optimization?
           attributes << TYPE_INLINE_STR_ATTRS
-          worksheet.writer.inline_string_element(token, attributes)
+          write_inline_string(worksheet.writer, attributes)
           return
         end
 
@@ -91,9 +91,20 @@ module Writexlsx
       def display_url_string?
         false
       end
+
+      private
+
+      def write_inline_string(writer, attributes)
+        writer.inline_string_element(token, attributes)
+      end
     end
 
     class RichStringCellData < StringCellData # :nodoc:
+      private
+
+      def write_inline_string(writer, attributes)
+        writer.inline_rich_string_element(token, attributes)
+      end
     end
 
     class DateTimeCellData < NumberCellData # :nodoc:

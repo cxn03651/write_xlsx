@@ -551,9 +551,10 @@ module Writexlsx
     # return the string index.
     #
     EMPTY_HASH = {}.freeze
+    RICH_STRING_HASH = { rich: true }.freeze
 
-    def shared_string_index(str) # :nodoc:
-      @shared_strings.index(str, EMPTY_HASH)
+    def shared_string_index(str, rich: false) # :nodoc:
+      @shared_strings.index(str, rich ? RICH_STRING_HASH : EMPTY_HASH)
     end
 
     def str_unique   # :nodoc:

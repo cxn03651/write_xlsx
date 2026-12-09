@@ -28,8 +28,8 @@ module Writexlsx
       # Add a string to the shared string table, if it isn't already there, and
       # return the string index.
       #
-      def shared_string_index(str) # :nodoc:
-        @workbook.shared_string_index(str)
+      def shared_string_index(str, rich: false) # :nodoc:
+        @workbook.shared_string_index(str, rich: rich)
       end
 
       #

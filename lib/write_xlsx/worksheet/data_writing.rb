@@ -273,7 +273,7 @@ module Writexlsx
         return 3 if _raw_string.size > @xls_strmax
 
         rich_string = xml_str_of_rich_string(_fragments)
-        index = optimization? ? rich_string : shared_string_index(rich_string)
+        index = optimization? ? rich_string : shared_string_index(rich_string, rich: true)
 
         store_data_to_table(RichStringCellData.new(index, _xf, _raw_string), _row, _col)
       end
@@ -676,13 +676,23 @@ module Writexlsx
             format.copy(cell_data.xf)
             format.set_format_properties(_params)
           end
+
+          # Strings keep their cell type, as write() would take a rich string
+          # or one starting with "=" for something else.
+          if cell_data.is_a?(StringCellData)
+            token = cell_data.token
+            unless optimization?
+              token = shared_string_index(@workbook.shared_strings.string(token), rich: cell_data.is_a?(RichStringCellData))
+            end
+            store_data_to_table(cell_data.class.new(token, format, cell_data.raw_string), _row, _col)
+            return
+          end
+
           value = case cell_data
                   when FormulaCellData
                     "=#{cell_data.token}"
                   when FormulaArrayCellData
                     "{=#{cell_data.token}}"
-                  when StringCellData
-                    optimization? ? cell_data.raw_string : @workbook.shared_strings.string(cell_data.data[:sst_id])
                   else
                     cell_data.data
                   end
