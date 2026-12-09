@@ -39,18 +39,44 @@ module Writexlsx
         prepare_metadata
 
         # Package the workbook.
+        package_dir = File.join(work_dir, 'package')
         packager = Package::Packager.new(self)
-        packager.set_package_dir(tempdir)
+        packager.set_package_dir(package_dir)
         packager.create_package
 
         # Free up the Packager object.
         packager = nil
 
         # Store the xlsx component files with the temp dir name removed.
-        ZipFileUtils.zip(tempdir.to_s, filename)
+        ZipFileUtils.zip(package_dir, filename)
 
         IO.copy_stream(filename, fileobj) if fileobj
-        delete_tempdir(tempdir)
+      ensure
+        remove_work_dir
+      end
+
+      #
+      # Remove the temporary directory of this workbook, also when close failed.
+      # Row files are closed first, as open files can't be removed on Windows.
+      #
+      def remove_work_dir # :nodoc:
+        return unless @work_dir
+
+        @worksheets.each(&:remove_optimized_rows)
+        FileUtils.rm_rf(@work_dir)
+        ObjectSpace.undefine_finalizer(self)
+      end
+
+      #
+      # Create the temporary directory of this workbook. It is removed on close,
+      # or when the workbook is garbage collected without being closed.
+      #
+      def create_work_dir # :nodoc:
+        base_dir = File.expand_path(tempdir)
+        FileUtils.mkdir_p(base_dir)
+        dir = Dir.mktmpdir('write_xlsx', base_dir)
+        ObjectSpace.define_finalizer(self, Workbook.work_dir_remover(dir))
+        dir
       end
 
       #

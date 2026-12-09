@@ -13,13 +13,18 @@ module Writexlsx
         @workbook.optimization?
       end
 
+      def remove_optimized_rows # :nodoc:
+        @cell_data_file&.close!
+        @cell_data_file = nil
+      end
+
       private
 
       def setup_optimization
         @previous_row = 0
         return unless optimization?
 
-        @cell_data_file = Tempfile.new(['write_xlsx', '.xml'])
+        @cell_data_file = Tempfile.new(['write_xlsx', '.xml'], @workbook.work_dir)
         @cell_data_file.binmode
         @writer = Package::XMLWriterSimple.new(@cell_data_file)
       end
@@ -71,11 +76,6 @@ module Writexlsx
       #
       def write_optimized_sheet_data
         @writer.tag_elements('sheetData') { @writer.append_file(@cell_data_file) }
-      end
-
-      def remove_optimized_rows
-        @cell_data_file&.close!
-        @cell_data_file = nil
       end
     end
   end

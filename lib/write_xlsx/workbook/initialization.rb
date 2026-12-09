@@ -16,11 +16,7 @@ module Writexlsx
         @writer = Package::XMLWriterSimple.new
 
         @file = file
-        @tempdir = options[:tempdir] ||
-                   File.join(
-                     Dir.tmpdir,
-                     Digest::MD5.hexdigest("#{Time.now.to_f}-#{Process.pid}")
-                   )
+        @tempdir = options[:tempdir] || Dir.tmpdir
 
         @date_1904       = options[:date_1904] || false
         @activesheet     = 0
@@ -146,7 +142,7 @@ module Writexlsx
           @filename = @file
           @fileobj  = nil
         elsif @file.respond_to?(:write)
-          @filename = File.join(tempdir, Digest::MD5.hexdigest(Time.now.to_s) + '.xlsx.tmp')
+          @filename = File.join(work_dir, 'workbook.xlsx.tmp')
           @fileobj  = @file
         else
           raise "'#{@file}' must be valid filename String of IO object."

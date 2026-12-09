@@ -74,7 +74,8 @@ And you can also pass default format properties.
 
 See the [CELL FORMATTING][] section for more details about Format properties and how to set them.
 
-You can also pass directory path in which write_xlsx store temporary files.
+You can also pass the directory in which write_xlsx stores its temporary files.
+See [set_tempdir](#set_tempdir) for how it is used.
 
     workbook = WriteXLSX.new(filename, tempdir: './temp/', ...)
 
@@ -393,7 +394,20 @@ you can specify an alternative location using the `set_tempdir()` method:
     workbook.set_tempdir('/tmp/writeexcel')
     workbook.set_tempdir('c:\windows\temp\writeexcel')
 
-The directory for the temporary file must exist, `set_tempdir()` will not create a new directory.
+It is the same as passing the `tempdir` option to `new()`.
+The default is the system temporary directory, `Dir.tmpdir`.
+
+Each workbook creates its own subdirectory in this directory for its temporary files.
+`close()` removes that subdirectory, also when it fails,
+but it leaves the directory itself and any other files in it alone.
+So several workbooks can share the directory, also at the same time.
+The directory is created if it doesn't exist yet, and it isn't removed afterwards.
+
+A workbook that is never closed removes its subdirectory when it is garbage collected.
+Child processes created with `fork` don't remove the subdirectory of their parent process.
+
+With [set_optimization](#set_optimization) on, worksheets write their rows to temporary files from the start,
+so `set_tempdir()` must be called before `add_worksheet()`. Otherwise it raises an error.
 
 #### <a name="set_custom_color" class="anchor" href="#set_custom_color"><span class="octicon octicon-link" /></a>set_custom_color(index, red, green, blue)
 
@@ -462,6 +476,7 @@ It is the same as passing the `optimization` option to `new()`:
 Normally, WriteXLSX keeps the data of all cells in memory until the workbook is closed.
 With the optimization on, each row is written to a temporary file as soon as data is written to a later row,
 so only the data of the current row is kept in memory.
+The temporary files are stored in the directory set by [set_tempdir](#set_tempdir).
 This makes it possible to write very large worksheets with a small, constant amount of memory.
 
 The optimization comes with some restrictions:

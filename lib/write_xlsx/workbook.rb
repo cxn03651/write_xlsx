@@ -74,6 +74,14 @@ module Writexlsx
     attr_writer :has_embedded_descriptions      # :nodoc:
     attr_accessor :charts                       # :nodoc:
 
+    # Built outside of the instance, so that the finalizer doesn't keep the
+    # workbook alive. Forked processes inherit the finalizer, but must not
+    # remove the directory of the process that created it.
+    def self.work_dir_remover(dir) # :nodoc:
+      pid = Process.pid
+      proc { FileUtils.rm_rf(dir) if Process.pid == pid }
+    end
+
     ###############################################################################
     #
     # Lifecycle
@@ -227,8 +235,28 @@ module Writexlsx
       @date_1904
     end
 
+    #
+    # Set the directory for the temporary files of the workbook. Each workbook
+    # creates its own subdirectory in it and removes only that subdirectory on
+    # close, so several workbooks can share the directory. The default is
+    # Dir.tmpdir. This is the same as passing <tt>tempdir: dir</tt> to
+    # WriteXLSX.new.
+    #
+    # In optimization mode, worksheets write their rows to temporary files from
+    # the start, so set_tempdir() must be called before add_worksheet().
+    #
     def set_tempdir(dir)
+      raise "set_tempdir() must be called before add_worksheet() in optimization mode" if @work_dir
+
       @tempdir = dir.dup
+    end
+
+    #
+    # The temporary directory of this workbook, created in the tempdir when it is
+    # first needed and removed on close.
+    #
+    def work_dir # :nodoc:
+      @work_dir ||= create_work_dir
     end
 
     #
