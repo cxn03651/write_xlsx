@@ -51,7 +51,19 @@ module Writexlsx
         ZipFileUtils.zip(package_dir, filename)
 
         IO.copy_stream(filename, fileobj) if fileobj
-        delete_tempdir(work_dir)
+      ensure
+        remove_work_dir
+      end
+
+      #
+      # Remove the temporary directory of this workbook, also when close failed.
+      # Row files are closed first, as open files can't be removed on Windows.
+      #
+      def remove_work_dir # :nodoc:
+        return unless @work_dir
+
+        @worksheets.each(&:remove_optimized_rows)
+        FileUtils.rm_rf(@work_dir)
         ObjectSpace.undefine_finalizer(self)
       end
 

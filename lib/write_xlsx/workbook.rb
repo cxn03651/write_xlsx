@@ -74,9 +74,12 @@ module Writexlsx
     attr_writer :has_embedded_descriptions      # :nodoc:
     attr_accessor :charts                       # :nodoc:
 
-    # Built outside of the instance, so that the finalizer doesn't keep the workbook alive.
+    # Built outside of the instance, so that the finalizer doesn't keep the
+    # workbook alive. Forked processes inherit the finalizer, but must not
+    # remove the directory of the process that created it.
     def self.work_dir_remover(dir) # :nodoc:
-      proc { FileUtils.rm_rf(dir) }
+      pid = Process.pid
+      proc { FileUtils.rm_rf(dir) if Process.pid == pid }
     end
 
     ###############################################################################

@@ -13,6 +13,11 @@ module Writexlsx
         @workbook.optimization?
       end
 
+      def remove_optimized_rows # :nodoc:
+        @cell_data_file&.close!
+        @cell_data_file = nil
+      end
+
       private
 
       def setup_optimization
@@ -71,11 +76,6 @@ module Writexlsx
       #
       def write_optimized_sheet_data
         @writer.tag_elements('sheetData') { @writer.append_file(@cell_data_file) }
-      end
-
-      def remove_optimized_rows
-        @cell_data_file&.close!
-        @cell_data_file = nil
       end
     end
   end

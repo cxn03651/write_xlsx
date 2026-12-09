@@ -57,4 +57,38 @@ class TestTempdir < Minitest::Test
       workbook.close
     end
   end
+
+  def test_work_dir_is_removed_when_close_fails
+    Dir.mktmpdir do |tempdir|
+      workbook = WriteXLSX.new(StringIO.new, optimization: true, tempdir: tempdir)
+      workbook.add_worksheet.write('A1', 'Foo')
+
+      workbook.define_singleton_method(:prepare_metadata) { raise 'broken' }
+
+      assert_raises(RuntimeError) { workbook.close }
+
+      assert_empty(Dir.children(tempdir))
+    end
+  end
+
+  def test_forked_process_leaves_the_work_dir_alone
+    skip('fork is not supported') unless Process.respond_to?(:fork)
+
+    Dir.mktmpdir do |tempdir|
+      output   = StringIO.new
+      workbook = WriteXLSX.new(output, optimization: true, tempdir: tempdir)
+      workbook.add_worksheet.write('A1', 'Foo')
+
+      # The child runs the inherited finalizers when it exits.
+      Process.wait(fork { exit 0 })
+
+      assert_path_exists(workbook.work_dir)
+
+      workbook.add_worksheet.write('A1', 'Bar')
+      workbook.close
+
+      assert_equal(%w[xl/worksheets/sheet1.xml xl/worksheets/sheet2.xml],
+                   Zip::File.open_buffer(output.string).map(&:name).grep(%r{\Axl/worksheets/}).sort)
+    end
+  end
 end
