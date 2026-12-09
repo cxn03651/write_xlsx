@@ -72,8 +72,9 @@ module Writexlsx
       # or when the workbook is garbage collected without being closed.
       #
       def create_work_dir # :nodoc:
-        FileUtils.mkdir_p(tempdir)
-        dir = Dir.mktmpdir('write_xlsx', tempdir)
+        base_dir = File.expand_path(tempdir)
+        FileUtils.mkdir_p(base_dir)
+        dir = Dir.mktmpdir('write_xlsx', base_dir)
         ObjectSpace.define_finalizer(self, Workbook.work_dir_remover(dir))
         dir
       end

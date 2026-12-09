@@ -91,4 +91,28 @@ class TestTempdir < Minitest::Test
                    Zip::File.open_buffer(output.string).map(&:name).grep(%r{\Axl/worksheets/}).sort)
     end
   end
+
+  def test_relative_tempdir_survives_chdir
+    Dir.mktmpdir do |root|
+      Dir.chdir(root) do
+        output = StringIO.new
+        workbook = WriteXLSX.new(
+          output, optimization: true, tempdir: './temp'
+        )
+        workbook.add_worksheet.write('A1', 'Test')
+
+        work_dir = File.expand_path(workbook.work_dir)
+
+        Dir.mkdir('another')
+        Dir.chdir('another') { workbook.close }
+
+        refute_path_exists(work_dir)
+        assert_empty(Dir.children('temp'))
+
+        Zip::File.open_buffer(output.string) do |zip|
+          assert_includes(zip.read('xl/worksheets/sheet1.xml'), 'Test')
+        end
+      end
+    end
+  end
 end
