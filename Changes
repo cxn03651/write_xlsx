@@ -1,5 +1,21 @@
 Change history of write_xlsx rubygem.
 
+2026-12-09 v1.15.4
+    Fix temporary file handling in optimization mode to respect the
+    configured tempdir.
+
+    Use a separate working directory for each workbook to prevent
+    unintended inclusion or deletion of unrelated files. The configured
+    tempdir itself is no longer removed when the workbook is closed.
+
+    Improve temporary directory cleanup, including failed close
+    operations, garbage collection, forked processes, and changes
+    to the current working directory.
+
+    In optimization mode, set_tempdir() must now be called before
+    adding the first worksheet. (#135)
+    Thanks to @mgruner.
+
 2026-12-08 v1.15.3
     Fix an issue where different control characters in the same shared
     string were all escaped using the code point of the first control
