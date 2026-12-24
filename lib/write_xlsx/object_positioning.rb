@@ -133,9 +133,7 @@ module Writexlsx
     def calculate_absolute_position(col_start, row_start, x1, y1, context)
       # Calculate the absolute x offset of the top-left vertex.
       x_abs = if context[:col_size_changed]
-                (0..(col_start - 1)).inject(0) do |sum, col|
-                  sum + context[:size_col].call(col, context[:anchor])
-                end
+                context[:col_offset].call(col_start, context[:anchor])
               else
                 # Optimisation for when the column widths haven't changed.
                 context[:default_col_pixels] * col_start
@@ -144,9 +142,7 @@ module Writexlsx
 
       # Calculate the absolute y offset of the top-left vertex.
       y_abs = if context[:row_size_changed]
-                (0..(row_start - 1)).inject(0) do |sum, row|
-                  sum + context[:size_row].call(row, context[:anchor])
-                end
+                context[:row_offset].call(row_start, context[:anchor])
               else
                 # Optimisation for when the row heights haven't changed.
                 context[:default_row_pixels] * row_start

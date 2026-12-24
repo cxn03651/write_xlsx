@@ -41,6 +41,39 @@ module Writexlsx
 
       private
 
+      #
+      # The distance in pixels from the left of the worksheet to a column, and
+      # from the top to a row. Every object on the worksheet needs both, so the
+      # offsets are stored instead of adding up all the sizes each time.
+      #
+      def col_offset(col, anchor)
+        return 0 if col < 1
+
+        offsets = (@col_offsets[anchor] ||= [0])
+        offsets << (offsets.last + size_col(offsets.size - 1, anchor)) while offsets.size <= col
+        offsets[col]
+      end
+
+      def row_offset(row, anchor)
+        return 0 if row < 1
+
+        offsets = (@row_offsets[anchor] ||= [0])
+        offsets << (offsets.last + size_row(offsets.size - 1, anchor)) while offsets.size <= row
+        offsets[row]
+      end
+
+      #
+      # Drop the stored offsets that depend on the size of a column or row that
+      # has changed. These are the offsets after it.
+      #
+      def clear_col_offsets(col = 0)
+        @col_offsets.each_value { |offsets| offsets.slice!(([col, 0].max + 1)..-1) }
+      end
+
+      def clear_row_offsets(row = 0)
+        @row_offsets.each_value { |offsets| offsets.slice!(([row, 0].max + 1)..-1) }
+      end
+
       def calculate_col_pixels(width, hidden, anchor)
         width ||= @default_col_width
 

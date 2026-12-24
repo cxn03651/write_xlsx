@@ -60,6 +60,7 @@ module Writexlsx
 
         # Store the column change to allow optimisations.
         @col_size_changed = true
+        clear_col_offsets(firstcol)
       end
 
       #
@@ -198,6 +199,7 @@ module Writexlsx
               COLINFO.new(width, nil, 0, 0, 0, 1)
           end
         end
+        clear_col_offsets
       end
     end
   end
