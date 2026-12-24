@@ -573,7 +573,9 @@ module Writexlsx
         default_col_pixels: default_col_pixels,
         default_row_pixels: default_row_pixels,
         size_col:           ->(col, anchor_value) { positioned_col_size(col, anchor_value) },
-        size_row:           ->(row, anchor_value) { positioned_row_size(row, anchor_value) }
+        size_row:           ->(row, anchor_value) { positioned_row_size(row, anchor_value) },
+        col_offset:         ->(col, anchor_value) { col_offset(col, anchor_value) },
+        row_offset:         ->(row, anchor_value) { row_offset(row, anchor_value) }
       }
     end
 

@@ -65,6 +65,9 @@ module Writexlsx
         @set_rows = {}
         @row_sizes = {}
 
+        @col_offsets = {}
+        @row_offsets = {}
+
         @col_size_changed = false
       end
 

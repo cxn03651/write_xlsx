@@ -74,4 +74,57 @@ class TestPositionObject < Minitest::Test
 
     assert_equal(expected, result)
   end
+
+  # x_abs and y_abs of an object, which is 64 pixels per column to the right and
+  # 20 pixels per row down if no sizes have been set.
+  def absolute_position(row, col, anchor = nil)
+    @worksheet.position_object_pixels(col, row, 0, 0, 10, 10, anchor).last(2)
+  end
+
+  def test_absolute_position_follows_later_size_changes
+    @worksheet.set_row(2, 30)
+    @worksheet.set_column(1, 1, 10)
+
+    assert_equal([331, 220], absolute_position(10, 5))
+
+    @worksheet.set_row(4, 30)
+    @worksheet.set_column(3, 3, 10)
+
+    assert_equal([342, 240], absolute_position(10, 5))
+    assert_equal([139, 80], absolute_position(3, 2))
+
+    @worksheet.set_default_row(30)
+
+    assert_equal([342, 400], absolute_position(10, 5))
+
+    @worksheet.write(0, 0, 'a long text in the first column')
+    @worksheet.autofit
+
+    assert_operator(absolute_position(10, 5).first, :>, 342)
+  end
+
+  def test_absolute_position_of_hidden_rows_and_columns_depends_on_anchor
+    @worksheet.set_row(2, 15, nil, 1)
+    @worksheet.set_column(1, 1, 10, nil, 1)
+
+    assert_equal([256, 180], absolute_position(10, 5, 2))
+    assert_equal([331, 200], absolute_position(10, 5, 4))
+    assert_equal([256, 180], absolute_position(10, 5, 2))
+  end
+
+  def test_absolute_positions_do_not_add_up_all_row_sizes_for_every_object
+    calls = 0
+    @worksheet.define_singleton_method(:size_row) do |*args|
+      calls += 1
+      super(*args)
+    end
+
+    1_000.times do |row|
+      @worksheet.set_row(row, 30)
+
+      assert_equal(40 * row, absolute_position(row, 0).last)
+    end
+
+    assert_operator(calls, :<, 10_000)
+  end
 end

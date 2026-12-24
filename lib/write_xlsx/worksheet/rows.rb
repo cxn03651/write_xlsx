@@ -52,6 +52,7 @@ module Writexlsx
 
         # Store the row sizes for use when calculating image vertices.
         @row_sizes[row] = [height, hidden]
+        clear_row_offsets(row)
       end
 
       #
@@ -77,6 +78,7 @@ module Writexlsx
 
           # Store the row change to allow optimisations.
           @row_size_changed = 1
+          clear_row_offsets
         end
 
         @default_row_zeroed = 1 if ptrue?(zero_height)
