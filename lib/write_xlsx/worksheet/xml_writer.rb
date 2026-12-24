@@ -240,7 +240,7 @@ module Writexlsx
         attributes << ['tabSelected', 1] if @selected
 
         # Turn outlines off. Also required in the outlinePr element.
-        attributes << ["showOutlineSymbols", 0] if @outline_on
+        attributes << ["showOutlineSymbols", 0] if @outline_on == 0
 
         # Set the page view/layout mode if required.
         case @page_view
@@ -1162,7 +1162,7 @@ module Writexlsx
         return unless outline_changed?
 
         attributes = []
-        attributes << ["applyStyles",  1] if @outline_style
+        attributes << ["applyStyles",  1] if ptrue?(@outline_style)
         attributes << ["summaryBelow", 0] if @outline_below == 0
         attributes << ["summaryRight", 0] if @outline_right == 0
         attributes << ["showOutlineSymbols", 0] if @outline_on == 0
