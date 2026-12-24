@@ -1018,11 +1018,12 @@ module Writexlsx
       def store_hyperlink(row, col, hyperlink)
         @hyperlinks      ||= {}
         @hyperlinks[row] ||= {}
+        @hyperlinks_count = hyperlinks_count + 1 unless @hyperlinks[row].has_key?(col)
         @hyperlinks[row][col] = hyperlink
       end
 
       def hyperlinks_count
-        @hyperlinks.keys.inject(0) { |s, n| s += @hyperlinks[n].keys.size }
+        @hyperlinks_count ||= 0
       end
 
       # Pad out the rest of the area with formatted blank cells.

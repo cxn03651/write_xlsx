@@ -34,6 +34,18 @@ class TestWriteHyperlink < Minitest::Test
     assert_equal(expected, result)
   end
 
+  def test_raise_if_worksheet_has_more_than_65530_urls
+    url = "https://www.ruby-lang.org/"
+    65_530.times { |row| @worksheet.write_url(row, 0, url) }
+    @worksheet.write_url(0, 0, url)
+
+    e = assert_raises RuntimeError do
+      @worksheet.write_url(0, 1, url)
+    end
+
+    assert_match(/exceeds Excel's limit of 65,530 URLs per worksheet\./, e.message)
+  end
+
   def test_raise_if_url_size_is_longer_than_default_limit
     base_url = "https://www.ruby-lang.org/"
 
