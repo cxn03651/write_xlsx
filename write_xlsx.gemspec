@@ -22,6 +22,7 @@ Gem::Specification.new do |gem|
   gem.require_paths = ['lib']
   gem.add_dependency 'nkf'
   gem.add_dependency 'rubyzip', '>= 2.4.0', '< 4.0'
+  gem.add_development_dependency 'benchmark'
   gem.add_development_dependency 'byebug'
   gem.add_development_dependency 'minitest'
   gem.add_development_dependency 'mutex_m'
