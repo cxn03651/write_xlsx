@@ -1,4 +1,13 @@
 Change history of write_xlsx rubygem.
+2026-12-24 v1.15.7
+    Fix a NoMethodError in set_column_pixels() when numeric
+    column indices are used on Ruby 3.2 and later.
+
+    Improve performance when positioning comments, images,
+    charts, shapes and buttons by caching cumulative row
+    and column offsets. (#133, #137)
+    Thanks to @vikashagarwal.
+
 
 2026-12-24 v1.15.6
     Improve performance when writing large numbers of hyperlinks
