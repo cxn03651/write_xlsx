@@ -58,9 +58,10 @@ module Writexlsx
             COLINFO.new(width, format, hidden, level, collapsed, autofit)
         end
 
+        clear_col_offsets(firstcol)
+
         # Store the column change to allow optimisations.
         @col_size_changed = true
-        clear_col_offsets(firstcol)
       end
 
       #
@@ -181,6 +182,8 @@ module Writexlsx
           end
         end
 
+        clear_col_offsets
+
         # Apply the width to the column.
         col_width.each do |col_num, pixel_width|
           # Convert the string pixel width to a character width using an
@@ -199,7 +202,6 @@ module Writexlsx
               COLINFO.new(width, nil, 0, 0, 0, 1)
           end
         end
-        clear_col_offsets
       end
     end
   end

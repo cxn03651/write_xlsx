@@ -50,9 +50,10 @@ module Writexlsx
         # Store the row change to allow optimisations.
         @row_size_changed = true
 
+        clear_row_offsets(row)
+
         # Store the row sizes for use when calculating image vertices.
         @row_sizes[row] = [height, hidden]
-        clear_row_offsets(row)
       end
 
       #
