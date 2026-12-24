@@ -70,7 +70,7 @@ module Writexlsx
         cell = data[0]
 
         # Check for a cell reference in A1 notation and substitute row and column
-        if cell =~ /^\D/
+        if cell.is_a?(String) && cell =~ /^\D/
           data = substitute_cellref(*data)
 
           # Returned values row1 and row2 aren't required here. Remove them.
