@@ -1,4 +1,12 @@
 Change history of write_xlsx rubygem.
+
+2026-12-25 v1.15.8
+    Fix an issue where calling outline_settings() incorrectly
+    hid the outline symbols regardless of the visible setting.
+    Also fix the handling of 0 for the auto_style parameter.
+    (#124, #138)
+    Thanks to @thekuddlekoala.
+
 2026-12-24 v1.15.7
     Fix a NoMethodError in set_column_pixels() when numeric
     column indices are used on Ruby 3.2 and later.
