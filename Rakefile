@@ -15,3 +15,10 @@ require "rubocop/rake_task"
 RuboCop::RakeTask.new
 
 task default: %i[test rubocop]
+
+desc 'Run tests on all Ruby versions installed via rbenv'
+task :test_all_ruby do
+  Bundler.with_unbundled_env do
+    sh 'bash scripts/test_all_ruby.sh'
+  end
+end
