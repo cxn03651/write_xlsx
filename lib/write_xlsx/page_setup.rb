@@ -15,7 +15,6 @@ module Writexlsx
     attr_writer :across                                                   # :nodoc:
     attr_accessor :orientation, :print_options_changed, :black_white  # :nodoc:
     attr_accessor :header, :footer, :header_footer_changed, :header_footer_aligns, :header_footer_scales
-    attr_writer :page_start
     attr_writer :horizontal_dpi, :vertical_dpi
 
     def initialize # :nodoc:
@@ -39,6 +38,11 @@ module Writexlsx
       @orientation = true
       @header_footer_aligns = true
       @header_footer_scales = true
+    end
+
+    def page_start=(page_start)
+      @page_setup_changed = true unless page_start.nil?
+      @page_start = page_start
     end
 
     def paper=(paper_size)
