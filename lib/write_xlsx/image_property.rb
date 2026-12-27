@@ -146,8 +146,9 @@ module Writexlsx
       # Check that the file is big enough to be a bitmap.
       raise "#{@filename} doesn't contain enough data." if data.bytesize <= 0x36
 
-      # Read the bitmap width and height. Verify the sizes.
-      @width, @height = data.unpack("x18 V2")
+      # The bitmap height can be negative for a top-down DIB.
+      @width, @height = data.unpack("x18 Vl<")
+      @height = @height.abs
       raise "#{@filename}: largest image width #{width} supported is 65k." if width > 0xFFFF
       raise "#{@filename}: largest image height supported is 65k." if @height > 0xFFFF
 
