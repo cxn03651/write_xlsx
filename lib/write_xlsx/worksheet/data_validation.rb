@@ -78,10 +78,8 @@ module Writexlsx
         @error_type = has_key?(:error_type) ? error_type_hash[@error_type.downcase] : 0
 
         convert_date_time_value_if_required
-        # Check that the input title doesn't exceed the maximum length.
-        raise "Length of input title '#{@input_title}' exceeds Excel's limit of 32" if @input_title && @input_title.length > 32
-        # Check that the input message doesn't exceed the maximum length.
-        raise "Length of input message '#{@input_message}' exceeds Excel's limit of 255" if @input_message && @input_message.length > 255
+
+        check_string_lengths
 
         set_some_defaults
 
@@ -191,6 +189,31 @@ module Writexlsx
         @dropdown     ||= 1
         @show_input   ||= 1
         @show_error   ||= 1
+      end
+
+      def check_string_lengths
+        {
+          input_title: 32,
+          error_title: 32,
+          input_message: 255,
+          error_message: 255
+        }.each do |parameter, limit|
+          string = instance_variable_get("@#{parameter}")
+          next unless string
+
+          if utf16_length(string) > limit
+            label = parameter.to_s.tr('_', ' ')
+            raise "Length of #{label} '#{string}' exceeds Excel's limit of #{limit}"
+          end
+        end
+
+        return unless @value.is_a?(Array)
+
+        formula = @value.join(',')
+
+        if utf16_length(formula) > 255
+          raise "Length of list items exceeds Excel's limit of 255; use a formula range instead"
+        end
       end
 
       def check_for_valid_input_params
