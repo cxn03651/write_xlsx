@@ -37,4 +37,21 @@ class TestWriteSheetPr < Minitest::Test
 
     assert_equal(expected, result)
   end
+
+  def test_write_sheet_pr_element_order
+    @worksheet.fit_to_pages(1, 1)
+    @worksheet.outline_settings(1, 0, 1, 0)
+    @worksheet.tab_color = 'red'
+
+    @worksheet.__send__('write_sheet_pr')
+    result = @worksheet.instance_variable_get(:@writer).string
+
+    expected = '<sheetPr>' \
+               '<tabColor rgb="FFFF0000"/>' \
+               '<outlinePr summaryBelow="0"/>' \
+               '<pageSetUpPr fitToPage="1"/>' \
+               '</sheetPr>'
+
+    assert_equal(expected, result)
+  end
 end
