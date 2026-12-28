@@ -232,7 +232,7 @@ module Writexlsx
         check_dimensions(_row, _col)
         store_row_col_max_min_values(_row, _col)
 
-        _truncated = _string.length > STR_MAX ? _string[0, STR_MAX] : _string
+        _truncated = utf16_truncate(_string, STR_MAX)
         # In optimization mode, strings are written inline instead of into the shared string table.
         index = optimization? ? _truncated : shared_string_index(_truncated)
 
@@ -270,7 +270,7 @@ module Writexlsx
         return -4 unless _fragments
 
         # Check that the string si < 32767 chars.
-        return 3 if _raw_string.size > @xls_strmax
+        return 3 if utf16_length(_raw_string) > @xls_strmax
 
         rich_string = xml_str_of_rich_string(_fragments)
         index = optimization? ? rich_string : shared_string_index(rich_string, rich: true)

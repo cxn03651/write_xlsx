@@ -26,22 +26,22 @@ module Writexlsx
 
       def initialize(workbook, worksheet, row, col, string, options = {})
         options ||= {}
-        @workbook    = workbook
-        @worksheet   = worksheet
-        @row = row
-        @col = col
+        @workbook  = workbook
+        @worksheet = worksheet
+        @row       = row
+        @col       = col
         options_parse(row, col, options)
-        @string = string[0, STR_MAX]
-        @start_row   ||= default_start_row(row)
-        @start_col   ||= default_start_col(col)
-        @visible     = options[:visible]
-        @x_offset    = options[:x_offset] || default_x_offset(col)
-        @y_offset    = options[:y_offset] || default_y_offset(row)
-        @x_scale     = options[:x_scale]  || 1
-        @y_scale     = options[:y_scale]  || 1
-        @width       = (0.5 + ((options[:width]  || DEFAULT_WIDTH)  * @x_scale)).to_i
-        @height      = (0.5 + ((options[:height] || DEFAULT_HEIGHT) * @y_scale)).to_i
-        @vertices    = @worksheet.position_object_pixels(
+        @string = utf16_truncate(string, STR_MAX)
+        @start_row ||= default_start_row(row)
+        @start_col ||= default_start_col(col)
+        @visible   = options[:visible]
+        @x_offset  = options[:x_offset] || default_x_offset(col)
+        @y_offset  = options[:y_offset] || default_y_offset(row)
+        @x_scale   = options[:x_scale]  || 1
+        @y_scale   = options[:y_scale]  || 1
+        @width     = (0.5 + ((options[:width]  || DEFAULT_WIDTH)  * @x_scale)).to_i
+        @height    = (0.5 + ((options[:height] || DEFAULT_HEIGHT) * @y_scale)).to_i
+        @vertices  = @worksheet.position_object_pixels(
           @start_col, @start_row, @x_offset, @y_offset,
           @width, @height
         ) << [@width, @height]
