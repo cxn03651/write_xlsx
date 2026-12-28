@@ -13,6 +13,10 @@ Change history of write_xlsx rubygem.
     Add the set_zoom_to_fit() method for chartsheets to
     automatically adjust the zoom level to fit the Excel window.
 
+    Add the title and description options to add_table()
+    to support alternative text for tables and improve
+    accessibility.
+
 2026-12-25 v1.15.8
     Fix an issue where calling outline_settings() incorrectly
     hid the outline symbols regardless of the visible setting.

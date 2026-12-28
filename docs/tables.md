@@ -42,6 +42,8 @@ The available parameters are:
         :total_row
         :columns
         :name
+        :description
+        :title
 
 The table parameters are detailed below.
 There are no required parameters and the hash isn't required
@@ -321,5 +323,26 @@ Formatting can also be applied to columns, to the column data using `format` and
 
 Standard WriteXLSX format objects can be used. However, they should be limited
 to numerical formats for the columns and simple formatting like text wrap for the headers. Overriding other table formatting may produce inconsistent results.
+
+##### <a name="description" class="anchor" href="#description"><span class="octicon octicon-link" /></a>:description
+
+The :description parameter specifies the alternative text description for a table. It improves accessibility for users of screen readers.
+
+    worksheet.add_table(
+      'B3:F7',
+      { description: 'Table containing sales data for Spain' }
+    )
+
+##### <a name="title" class="anchor" href="#title"><span class="octicon octicon-link" /></a>:title
+
+The :title parameter specifies the alternative text title for a table. It can be used together with the :description parameter.
+
+    worksheet.add_table(
+      'B3:F7',
+      {
+        title:       'Sales data table',
+        description: 'Table containing sales data for Spain'
+      }
+    )
 
 [CELL NOTATION]: worksheet.html#cell-notation

@@ -76,6 +76,7 @@ module Writexlsx
             write_auto_filter
             write_table_columns
             write_table_style_info
+            write_ext_lst
           end
         end
       end
@@ -250,11 +251,13 @@ module Writexlsx
           banded_rows
           columns
           data
+          description
           first_column
           header_row
           last_column
           name
           style
+          title
           total_row
         ]
       end
@@ -342,6 +345,8 @@ module Writexlsx
         @show_col_stripes = ptrue?(@param[:banded_columns]) ? 1 : 0
         @header_row_count = ptrue?(@param[:header_row])     ? 1 : 0
         @totals_row_shown = ptrue?(@param[:total_row])      ? 1 : 0
+        @description      = @param[:description]
+        @title            = @param[:title]
       end
 
       def set_the_table_style
@@ -484,6 +489,36 @@ module Writexlsx
       #
       def write_totals_row_formula(formula)
         @writer.data_element('totalsRowFormula', formula)
+      end
+
+      #
+      # Write the <extLst> element for the alternative text.
+      #
+      def write_ext_lst
+        return unless ptrue?(@title) || ptrue?(@description)
+
+        attributes = [
+          ['uri', '{504A1905-F514-4f6f-8877-14C23A59335A}'],
+          ['xmlns:x14', 'http://schemas.microsoft.com/office/spreadsheetml/2009/9/main']
+        ]
+
+        @writer.tag_elements('extLst') do
+          @writer.tag_elements('ext', attributes) do
+            write_x14_table
+          end
+        end
+      end
+
+      #
+      # Write the <x14:table> element.
+      #
+      def write_x14_table
+        attributes = []
+
+        attributes << ['altText', @title] if ptrue?(@title)
+        attributes << ['altTextSummary', @description] if ptrue?(@description)
+
+        @writer.empty_tag('x14:table', attributes)
       end
     end
   end
