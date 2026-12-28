@@ -17,6 +17,16 @@ Change history of write_xlsx rubygem.
     to support alternative text for tables and improve
     accessibility.
 
+    Fix Excel string length checks to use UTF-16 code units,
+    correctly handling emojis and other supplementary Unicode
+    characters.
+
+    Improve validation of defined names and table names,
+    including Excel's 255-character limit.
+
+    Add length checks for custom property names, data validation
+    strings and hyperlink tooltips.
+
 2026-12-25 v1.15.8
     Fix an issue where calling outline_settings() incorrectly
     hid the outline symbols regardless of the visible setting.
