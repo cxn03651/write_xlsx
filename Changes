@@ -7,6 +7,11 @@ Change history of write_xlsx rubygem.
     bitmap height was incorrectly interpreted as an unsigned
     integer.
 
+    Fix conditional formatting rule priorities for repeated
+    ranges by preserving the order in which ranges are added.
+
+
+
 2026-12-25 v1.15.8
     Fix an issue where calling outline_settings() incorrectly
     hid the outline symbols regardless of the visible setting.
