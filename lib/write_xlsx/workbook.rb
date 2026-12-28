@@ -280,10 +280,10 @@ module Writexlsx
       raise "Unknown sheet name #{sheetname} in defined_name()" unless sheet_index
 
       # Raise if the name contains invalid chars as defined by Excel help.
-      # Refer to the following to see Excel's syntax rules for defined names:
-      # http://office.microsoft.com/en-001/excel-help/define-and-use-names-in-formulas-HA010147120.aspx#BMsyntax_rules_for_names
-      #
-      raise "Invalid characters in name '#{name}' used in defined_name()" if name =~ /\A[-0-9 !"#$%&'()*+,.:;<=>?@\[\]\^`{}~]/ || name =~ /.+[- !"#$%&'()*+,\\:;<=>?@\[\]\^`{}~]/
+      raise "Invalid characters in name '#{name}' used in defined_name()" if invalid_name_chars?(name)
+
+      # Raise if the name exceeds Excel's UTF-16 length limit.
+      raise "Name '#{name}' exceeds Excel's limit of 255 characters in defined_name()" if utf16_length(name) > 255
 
       # Raise if the name looks like a cell name.
       raise "Invalid name '#{name}' looks like a cell name in defined_name()" if name =~ /^[a-zA-Z][a-zA-Z]?[a-dA-D]?[0-9]+$/

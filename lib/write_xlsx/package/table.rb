@@ -362,10 +362,13 @@ module Writexlsx
           name = @param[:name]
 
           # Raise if the name contains invalid chars as defined by Excel help.
-          raise "Invalid character in name '#{name} used in add_table()" if name !~ /^[\w\\][\w\\.]*$/ || name =~ /^\d/
+          raise "Invalid character in name '#{name} used in add_table()" if invalid_name_chars?(name)
+
+          # Raise if the name exceeds Excel's UTF-16 length limit.
+          raise "Name '#{name}' exceeds Excel's limit of 255 characters in add_table()" if utf16_length(name) > 255
 
           # Raise if the name looks like a cell name.
-          ralse "Invalid name '#{name}' looks like a cell name in add_table()" if name =~ /^[a-zA-Z][a-zA-Z]?[a-dA-D]?[0-9]+$/
+          raise "Invalid name '#{name}' looks like a cell name in add_table()" if name =~ /^[a-zA-Z][a-zA-Z]?[a-dA-D]?[0-9]+$/
 
           # Raise if the name looks like a R1C1.
           raise "Invalid name '#{name}' like a RC cell ref in add_table()" if name =~ /^[rcRC]$/ || name =~ /^[rcRC]\d+[rcRC]\d+$/
