@@ -27,6 +27,7 @@ Gem::Specification.new do |gem|
   gem.add_development_dependency 'minitest'
   gem.add_development_dependency 'mutex_m'
   gem.add_development_dependency 'rake'
+  gem.add_development_dependency 'rexml'
   gem.add_development_dependency 'rubocop'
   gem.add_development_dependency 'rubocop-minitest'
   gem.add_development_dependency 'rubocop-rake'

@@ -708,8 +708,9 @@ module Writexlsx
       # Write the Worksheet conditional formats.
       #
       def write_conditional_formats  # :nodoc:
-        @cond_formats.keys.sort.each do |range|
-          write_conditional_formatting(range, @cond_formats[range])
+        # Write the ranges in the order that they were added.
+        @cond_formats.each do |range, formats|
+          write_conditional_formatting(range, formats)
         end
       end
 
