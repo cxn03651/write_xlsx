@@ -53,7 +53,7 @@ class TestCheckSheetname < Minitest::Test
   def test_utf16_sheetname_limit
     workbook = WriteXLSX.new(StringIO.new)
 
-    name = '😀' * 15 + 'a'
+    name = ('😀' * 15) + 'a'
     worksheet = workbook.add_worksheet(name)
 
     assert_equal name, worksheet.name
@@ -69,7 +69,7 @@ class TestCheckSheetname < Minitest::Test
     workbook = WriteXLSX.new(StringIO.new)
     workbook.add_worksheet
 
-    workbook.define_name('😀' * 127 + 'a', '=1')
+    workbook.define_name(('😀' * 127) + 'a', '=1')
 
     assert_raises(RuntimeError) do
       workbook.define_name('😀' * 128, '=1')

@@ -394,8 +394,11 @@ module Writexlsx
       # Check for valid validation types.
       raise "Unknown custom type '$type' in set_custom_property()" unless valid_type[type]
 
-      #  Check for strings longer than Excel's limit of 255 chars.
-      raise "Length of text custom value '$value' exceeds Excel's limit of 255 in set_custom_property()" if type == 'text' && value.length > 255
+      # Check text property values.
+      raise "Length of text custom value '#{value}' exceeds Excel's limit of 255 in set_custom_property()" if type == 'text' && utf16_length(value) > 255
+
+      # Check property names.
+      raise "Length of custom name '#{name}' exceeds Excel's limit of 255 in set_custom_property()" if utf16_length(name) > 255
 
       if type == 'bool'
         value = value ? 1 : 0

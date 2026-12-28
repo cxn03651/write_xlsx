@@ -25,10 +25,11 @@ module Writexlsx
       # Set the page header caption and optional margin.
       #
       def set_header(string = '', margin = 0.3, options = {})
-        raise 'Header string must be less than 255 characters' if string.length > 255
-
         # Replace the Excel placeholder &[Picture] with the internal &G.
         header_footer_string = string.gsub("&[Picture]", '&G')
+
+        raise 'Header string must be 255 characters or less' if utf16_length(header_footer_string) > 255
+
         # placeholeder /&G/ の数
         placeholder_count = header_footer_string.scan("&G").count
         @page_setup.header = header_footer_string
@@ -63,10 +64,12 @@ module Writexlsx
       # Set the page footer caption and optional margin.
       #
       def set_footer(string = '', margin = 0.3, options = {})
-        raise 'Footer string must be less than 255 characters' if string.length > 255
-
         # Replace the Excel placeholder &[Picture] with the internal &G.
-        @page_setup.footer = string.gsub("&[Picture]", '&G')
+        header_footer_string = string.gsub("&[Picture]", '&G')
+
+        raise 'Footer string must be 255 characters or less' if utf16_length(header_footer_string) > 255
+
+        @page_setup.footer = header_footer_string
 
         @page_setup.header_footer_aligns = options[:align_with_margins] if options[:align_with_margins]
 

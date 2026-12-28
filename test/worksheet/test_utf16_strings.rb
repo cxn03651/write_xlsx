@@ -42,7 +42,7 @@ class TestUtf16Strings < Minitest::Test
       Zip::File.open(filename) do |zip|
         xml = zip.read(path).force_encoding(Encoding::UTF_8)
 
-        assert xml.valid_encoding?
+        assert_predicate xml, :valid_encoding?
         assert_includes xml, "<t>#{expected}</t>"
         refute_includes xml, string
       end
