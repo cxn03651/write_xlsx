@@ -117,6 +117,7 @@ for several more specific methods:
 
 * [write_string](#write_string)
 * [write_number](#write_number)
+* [write_boolean](#write_boolean)
 * [write_blank](#write_blank)
 * [write_formula](#write_formula)
 * [write_url](#write_url)
@@ -147,10 +148,15 @@ Here are some examples in both row-column and A1 notation:
     # Write an array formula. Not available in WriteExcel gem.
     worksheet.write('A19', '{=SUM(A1:B1*A2:B2)}' ) # write_formula()
 
+    worksheet.write('A20', true                  ) # write_boolean()
+    worksheet.write('A21', false                 ) # write_boolean()
+
 The "looks like" rule is defined by regular expressions:
 
 `write_number()` if `token` is a number based on the following regex:
 `token =~ /^(\[+-\]?)(?=\d|\.\d)\d\*(\.\d\*)?(\[Ee\](\[+-\]?\d+))?$/`.
+
+`write_boolean()` if `token` is `true` or `false`.
 
 `write_blank()` if `token` is nil or a blank string: `nil, "" or ''`.
 

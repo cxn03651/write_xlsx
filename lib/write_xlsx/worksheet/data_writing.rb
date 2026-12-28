@@ -44,7 +44,7 @@ module Writexlsx
           _value1 = value1
           _value2 = value2
         end
-        _token ||= ''
+        _token = '' if _token.nil?
         _token = _token.to_s if token.instance_of?(Time) || token.instance_of?(Date)
 
         if _format.respond_to?(:force_text_format?) && _format.force_text_format?
@@ -54,6 +54,8 @@ module Writexlsx
           write_row(_row, _col, _token, _format, _value1, _value2)
         elsif _token.respond_to?(:coerce)  # Numeric
           write_number(_row, _col, _token, _format)
+        elsif [true, false].include?(_token)
+          write_boolean(_row, _col, _token, _format)
         elsif _token.respond_to?(:=~)  # String
           # Match integer with leading zero(s)
           if @leading_zeros && _token =~ /\A0\d*\Z/
@@ -225,8 +227,9 @@ module Writexlsx
           _string = string
           _format = format
         end
-        _string &&= _string.to_s
         raise WriteXLSXInsufficientArgumentError if _row.nil? || _col.nil? || _string.nil?
+
+        _string = _string.to_s
 
         # Check that row and col are valid and store max and min values
         check_dimensions(_row, _col)
@@ -685,6 +688,11 @@ module Writexlsx
               token = shared_string_index(@workbook.shared_strings.string(token), rich: cell_data.is_a?(RichStringCellData))
             end
             store_data_to_table(cell_data.class.new(token, format, cell_data.raw_string), _row, _col)
+            return
+          end
+
+          if cell_data.is_a?(BooleanCellData)
+            write_boolean(_row, _col, cell_data.token == 1, format)
             return
           end
 
