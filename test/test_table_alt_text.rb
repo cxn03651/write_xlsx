@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # frozen_string_literal: true
 
@@ -27,13 +26,13 @@ class TestTableAltText < Minitest::Test
     description = 'Values < 100 and "estimated"'
 
     attributes = alt_text_attributes(
-      title: title,
+      title:       title,
       description: description
     )
 
     assert_equal(
       {
-        'altText' => title,
+        'altText'        => title,
         'altTextSummary' => description
       },
       attributes
@@ -42,13 +41,13 @@ class TestTableAltText < Minitest::Test
 
   def test_unicode_alt_text
     attributes = alt_text_attributes(
-      title: '市町村別人口',
+      title:       '市町村別人口',
       description: '年齢階級別の人口統計'
     )
 
     assert_equal(
       {
-        'altText' => '市町村別人口',
+        'altText'        => '市町村別人口',
         'altTextSummary' => '年齢階級別の人口統計'
       },
       attributes
@@ -71,7 +70,7 @@ class TestTableAltText < Minitest::Test
         document = REXML::Document.new(xml)
 
         namespaces = {
-          's' => 'http://schemas.openxmlformats.org/spreadsheetml/2006/main',
+          's'   => 'http://schemas.openxmlformats.org/spreadsheetml/2006/main',
           'x14' => 'http://schemas.microsoft.com/office/spreadsheetml/2009/9/main'
         }
 

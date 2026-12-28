@@ -73,14 +73,14 @@ module Writexlsx
         string[0, index]
       end
 
-#
+      #
       # Check for characters that Excel does not allow in
       # defined names and table names.
       #
       def invalid_name_chars?(name)
         return true if name.nil? || name.empty?
 
-        invalid = /[ !"\#$%&'()*+,\-\/:;<=>@\[\]\^`{|}~\x00-\x1f\u007f-\u009f]/u
+        invalid = %r{[ !"\#$%&'()*+,\-/:;<=>@\[\]\^`{|}~\x00-\x1f\u007f-\u009f]}u
 
         name.match?(invalid) || name.match?(/\A[\p{Nd}.?]/u)
       end

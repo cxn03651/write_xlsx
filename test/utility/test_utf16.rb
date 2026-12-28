@@ -41,8 +41,8 @@ class TestUtf16 < Minitest::Test
 
   def test_utf16_truncate_cell_limit
     assert_equal(
-      '😀' * 16_383 + 'a',
-      utf16_truncate('😀' * 16_383 + 'ab', 32_767)
+      ('😀' * 16_383) + 'a',
+      utf16_truncate(('😀' * 16_383) + 'ab', 32_767)
     )
 
     assert_equal(
@@ -52,7 +52,7 @@ class TestUtf16 < Minitest::Test
   end
 
   def test_utf16_truncate_does_not_modify_input
-    string = 'A😀B'.freeze
+    string = 'A😀B'
 
     assert_equal 'A😀', utf16_truncate(string, 3)
     assert_equal 'A😀B', string
@@ -64,7 +64,7 @@ class TestUtf16 < Minitest::Test
       'a b', 'a/b', 'a:b', 'a-b',
       "a\nb", "a\tb", "a\u007F"
     ].each do |name|
-      assert invalid_name_chars?(name), name.inspect
+      assert invalid_name_chars?(name), "Expected #{name.inspect} to be invalid"
     end
   end
 
@@ -74,7 +74,7 @@ class TestUtf16 < Minitest::Test
       'Name.1', '日本語', '😀',
       '𠮷野家', '😀name'
     ].each do |name|
-      refute invalid_name_chars?(name), name.inspect
+      refute invalid_name_chars?(name), "Expected #{name.inspect} to be invalid"
     end
   end
 end
