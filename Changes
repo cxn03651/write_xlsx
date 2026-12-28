@@ -10,7 +10,8 @@ Change history of write_xlsx rubygem.
     Fix conditional formatting rule priorities for repeated
     ranges by preserving the order in which ranges are added.
 
-
+    Add the set_zoom_to_fit() method for chartsheets to
+    automatically adjust the zoom level to fit the Excel window.
 
 2026-12-25 v1.15.8
     Fix an issue where calling outline_settings() incorrectly

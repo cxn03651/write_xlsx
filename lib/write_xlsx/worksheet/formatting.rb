@@ -332,6 +332,14 @@ module Writexlsx
       end
 
       #
+      # Set a chartsheet to zoom automatically to fit the screen.
+      # This setting only has an effect on chartsheets.
+      #
+      def set_zoom_to_fit
+        @zoom_to_fit = true
+      end
+
+      #
       # Set the scale factor of the printed page.
       # Scale factors in the range 10 <= scale <= 400 are valid:
       #

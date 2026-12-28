@@ -60,6 +60,7 @@ The following methods are available through a new worksheet:
 * [merge_range](#merge_range)
 * [merge_range_type](#merge_range_type)
 * [set_zoom](#set_zoom)
+* [set_zoom_to_fit](#set_zoom_to_fit)
 * [right_to_left](#right_to_left)
 * [hide_zero](#hide_zero)
 * [set_background](#set_background)
@@ -1882,6 +1883,19 @@ You cannot zoom to "Selection" because it is calculated by Excel at run-time.
 
 Note, `set_zoom()` does not affect the scale of the printed page.
 For that you should use `set_print_scale()`.
+
+#### <a name="set_zoom_to_fit" class="anchor" href="#set_zoom_to_fit"><span class="octicon octicon-link" /></a>set_zoom_to_fit
+
+Set a chartsheet to zoom automatically to fit the screen.
+
+    chart = workbook.add_chart(type: 'column')
+    chart.set_zoom_to_fit
+
+Excel automatically adjusts the zoom level when the window
+is resized.
+
+This method only has an effect on chartsheets.
+It does not affect the scale of the printed page.
 
 #### <a name="right_to_left" class="anchor" href="#right_to_left"><span class="octicon octicon-link" /></a>right_to_left()
 

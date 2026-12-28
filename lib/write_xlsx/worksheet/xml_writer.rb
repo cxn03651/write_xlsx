@@ -268,6 +268,8 @@ module Writexlsx
 
         attributes << ['workbookViewId', 0]
 
+        attributes << ['zoomToFit', 1] if is_chartsheet? && @zoom_to_fit
+
         if @panes.empty? && @selections.empty?
           @writer.empty_tag('sheetView', attributes)
         else

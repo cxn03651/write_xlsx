@@ -42,6 +42,7 @@ module Writexlsx
 
         @zoom = 100
         @zoom_scale_normal = true
+        @zoom_to_fit = false
         @right_to_left = false
         @leading_zeros = false
       end
