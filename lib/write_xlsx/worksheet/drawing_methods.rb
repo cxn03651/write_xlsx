@@ -85,12 +85,12 @@ module Writexlsx
 
         store_row_col_max_min_values(normalize_row, normalize_col)
 
-        if options
-          xf          = options[:cell_format]
-          url         = options[:url]
-          tip         = options[:tip]
-          description = options[:description]
-          decorative  = options[:decorative]
+        if normalize_options
+          xf          = normalize_options[:cell_format]
+          url         = normalize_options[:url]
+          tip         = normalize_options[:tip]
+          description = normalize_options[:description]
+          decorative  = normalize_options[:decorative]
         else
           xf, url, tip, description, decorative = []
         end

@@ -42,7 +42,9 @@ module Writexlsx
         url = escape_url(url)
 
         # Excel limits the escaped URL and location/anchor to 255 characters.
-        raise "Ignoring URL '#{url}' where link or anchor > #{max_url_length} characters since it exceeds Excel's limit for URLS. See LIMITATIONS section of the WriteXLSX documentation." if url.bytesize > max_url_length || (!@url_str.nil? && @url_str.bytesize > max_url_length)
+        raise "Ignoring URL '#{url}' where link or anchor > #{max_url_length} characters since it exceeds Excel's limit for URLS. See LIMITATIONS section of the WriteXLSX documentation." if utf16_length(url) > max_url_length || (@url_str && utf16_length(@url_str) > max_url_length)
+
+        check_tooltip_length(tip)
 
         @url       = url
         @str       = normalized_str
@@ -69,6 +71,16 @@ module Writexlsx
         # @display = @url_str
         @display = @str
       end
+
+      private
+
+      def check_tooltip_length(tip)
+        return unless tip
+
+        if utf16_length(tip) > 255
+          raise "Length of hyperlink tooltip exceeds Excel's limit of 255 characters."
+        end
+      end
     end
 
     class InternalHyperlink < Hyperlink
@@ -86,7 +98,9 @@ module Writexlsx
         @url_str = @str.dup
 
         # Excel limits escaped URL to #{max_url_length} characters.
-        raise "URL '#{@url}' > #{max_url_length} characters, it exceeds Excel's limit for URLS." if @url.bytesize > max_url_length
+        raise "URL '#{@url}' > #{max_url_length} characters, it exceeds Excel's limit for URLS." if utf16_length(@url) > max_url_length
+
+        check_tooltip_length(tip)
 
         @tip = tip
       end
@@ -131,7 +145,9 @@ module Writexlsx
         @url_str   = url_str
 
         # Excel limits the escaped URL and location/anchor to max_url_length characters.
-        raise "Ignoring URL '#{url}' where link or anchor > #{max_url_length} characters since it exceeds Excel's limit for URLS. See LIMITATIONS section of the WriteXLSX documentation." if url.bytesize > max_url_length || (!@url_str.nil? && @url_str.bytesize > max_url_length)
+        raise "Ignoring URL '#{url}' where link or anchor > #{max_url_length} characters since it exceeds Excel's limit for URLS. See LIMITATIONS section of the WriteXLSX documentation." if utf16_length(url) > max_url_length || (@url_str && utf16_length(@url_str) > max_url_length)
+
+        check_tooltip_length(tip)
 
         @url       = url
         @str       = str

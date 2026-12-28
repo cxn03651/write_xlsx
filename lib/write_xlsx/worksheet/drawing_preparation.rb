@@ -158,10 +158,14 @@ module Writexlsx
             target_mode = nil
           end
 
-          if target.length > 255
-            raise <<EOS
-Ignoring URL #{target} where link or anchor > 255 characters since it exceeds Excel's limit for URLS. See LIMITATIONS section of the WriteXLSX documentation.
-EOS
+          max_url = @workbook.max_url_length
+
+          if target && utf16_length(target) > max_url
+            raise "Length of image URL exceeds Excel's limit of #{max_url} characters."
+          end
+
+          if image.tip && utf16_length(image.tip) > 255
+            raise "Length of image hyperlink tooltip exceeds Excel's limit of 255 characters."
           end
 
           @drawing_links << ['/hyperlink', target, target_mode] if target && !@drawing_rels[image.url]

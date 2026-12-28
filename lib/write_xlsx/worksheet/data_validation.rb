@@ -193,8 +193,8 @@ module Writexlsx
 
       def check_string_lengths
         {
-          input_title: 32,
-          error_title: 32,
+          input_title:   32,
+          error_title:   32,
           input_message: 255,
           error_message: 255
         }.each do |parameter, limit|
