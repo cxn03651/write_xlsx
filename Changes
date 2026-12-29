@@ -27,6 +27,17 @@ Change history of write_xlsx rubygem.
     Add length checks for custom property names, data validation
     strings and hyperlink tooltips.
 
+    Fix write() to correctly handle Ruby boolean values.
+    This also applies to write_row(), write_col(), and
+    table data.
+
+    Preserve boolean cell types when updating cell formats
+    and fix write_string() with boolean arguments.
+
+    Note: false is now written as an Excel boolean FALSE
+    instead of a blank cell. Use nil for blank cells.
+    Thanks to Claniel. (PR #139, fixes #125)
+
 2026-12-25 v1.15.8
     Fix an issue where calling outline_settings() incorrectly
     hid the outline symbols regardless of the visible setting.
