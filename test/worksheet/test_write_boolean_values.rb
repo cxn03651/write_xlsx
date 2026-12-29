@@ -48,6 +48,28 @@ class TestWriteBooleanValues < Minitest::Test
     assert_equal('false', cell(0, 1).raw_string)
   end
 
+  def test_write_string_writes_the_text
+    @worksheet.write_string(0, 0, true)
+    @worksheet.write_string(0, 1, false)
+
+    assert_equal('true', cell(0, 0).raw_string)
+    assert_equal('false', cell(0, 1).raw_string)
+  end
+
+  def test_optimization_mode
+    io        = StringIO.new
+    workbook  = WriteXLSX.new(io, optimization: true)
+    worksheet = workbook.add_worksheet
+    worksheet.write_row(0, 0, [true, false])
+    worksheet.write(1, 0, false)
+    workbook.close
+
+    xml = Zip::File.open_buffer(io.string).read('xl/worksheets/sheet1.xml')
+
+    assert_includes(xml, '<c r="A1" t="b"><v>1</v></c><c r="B1" t="b"><v>0</v></c>')
+    assert_includes(xml, '<c r="A2" t="b"><v>0</v></c>')
+  end
+
   def test_update_format_keeps_the_boolean
     @worksheet.write_row(0, 0, [true, false])
     @worksheet.update_range_format_with_params(0, 0, 0, 1, bold: 1)

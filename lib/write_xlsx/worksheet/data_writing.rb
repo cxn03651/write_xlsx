@@ -54,7 +54,7 @@ module Writexlsx
           write_row(_row, _col, _token, _format, _value1, _value2)
         elsif _token.respond_to?(:coerce)  # Numeric
           write_number(_row, _col, _token, _format)
-        elsif [true, false].include?(_token)
+        elsif _token.equal?(true) || _token.equal?(false)
           write_boolean(_row, _col, _token, _format)
         elsif _token.respond_to?(:=~)  # String
           # Match integer with leading zero(s)
