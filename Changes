@@ -1,5 +1,6 @@
 Change history of write_xlsx rubygem.
 
+2026-12-29 v1.16.0
     Fix an issue where start_page= (set_start_page) had no
     effect unless another page setup option was specified.
 
