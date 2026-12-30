@@ -79,7 +79,7 @@ module Writexlsx
           #
           if num_format.to_s =~ /^\d+$/ && num_format.to_s !~ /^0+\d/
             # Number format '0' is indexed as 1 in Excel.
-            num_format = 1 if num_format == 0
+            num_format = 1 if num_format.to_s == '0'
             # Index to a built-in number format.
             format.num_format_index = num_format
             next
