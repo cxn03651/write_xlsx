@@ -34,6 +34,6 @@ Gem::Specification.new do |gem|
   gem.extra_rdoc_files = [
     'LICENSE.txt',
     'README.md',
-    'Changes'
+    'Changelog.md'
   ]
 end
