@@ -7,6 +7,8 @@ Historical release dates and version numbers are retained from the original Chan
 
 ## [Unreleased]
 
+## [1.16.1] - 2026-12-31
+
 ### Fixed
 
 - Ensure binary-mode output when writing workbooks to IO objects,
