@@ -68,12 +68,28 @@ Table data can also be written separately, as an array or individual cells.
     worksheet.add_table('B3:F7')
     worksheet.write_col('B4', data)
 
-Writing the cell data separately is occasionally required when you need
-to control the `write_\*()` method used to populate the cells or if you wish
-to tweak the cell formatting.
+The `:data` option takes an array of rows. `add_table()` passes each
+non-`nil` cell value to `write()`. By default, `write()` spreads an array
+of text fragments across a row.
 
-The `:data` structure should be an array of array holding row data
-as shown above.
+To format part of a cell, leave its value as `nil` in `:data` and call
+[`write_rich_string()`](worksheet.html#write_rich_string) after adding the
+table. This example makes only the family name bold, as in "**Smith**, Emma".
+
+    bold = workbook.add_format(bold: 1)
+    worksheet.set_column('A:A', 18)
+    worksheet.add_table(
+        'A1:B3',
+        columns: [{ header: 'Name' }, { header: 'Score' }],
+        data:    [[nil, 85], [nil, 90]]
+    )
+    worksheet.write_rich_string('A2', bold, 'Smith', ', Emma')
+    worksheet.write_rich_string('A3', bold, 'Liu', ', Jenny')
+
+The scores in B2 and B3 come from `:data`. For cell formatting such as
+alignment, pass a cell format as the last argument to `write_rich_string()`.
+
+`add_table()` requires [optimization mode](workbook.html#set_optimization) to be off.
 
 ##### <a name="header_row" class="anchor" href="#header_row"><span class="octicon octicon-link" /></a>:header_row
 

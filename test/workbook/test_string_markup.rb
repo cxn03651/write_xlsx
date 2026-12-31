@@ -3,6 +3,7 @@
 
 require 'helper'
 require 'write_xlsx'
+require 'rexml/document'
 
 class TestStringMarkup < Minitest::Test
   MARKUP = '<r><t>a</t></r></is></c><c r="B1"><f>1+1</f></c><c r="C1" t="inlineStr"><is><r><t>b</t></r>'
@@ -45,6 +46,29 @@ class TestStringMarkup < Minitest::Test
     sst = shared_strings_xml { |worksheet, bold| worksheet.write_rich_string(0, 0, 'a', bold, 'b') }
 
     assert_match(%r{<si><r><t>a</t></r><r><rPr><b/>.*?</rPr><t>b</t></r></si>}, sst)
+  end
+
+  def test_rich_string_in_a_table_cell
+    output = build(optimization: false) do |worksheet, bold|
+      worksheet.add_table('A1:B2', data: [[nil, 85]])
+      worksheet.write_rich_string('A2', bold, 'Smith', ', Emma')
+    end
+
+    Zip::File.open_buffer(output) do |zip|
+      table = REXML::Document.new(zip.read('xl/tables/table1.xml'))
+      sheet = REXML::Document.new(zip.read('xl/worksheets/sheet1.xml'))
+      strings = REXML::Document.new(zip.read('xl/sharedStrings.xml'))
+      index = Integer(sheet.elements["//c[@r='A2'][@t='s']/v"].text, 10)
+      name = strings.get_elements('sst/si').fetch(index)
+      bold_text = name.get_elements("r[rPr/b[not(@val) or @val='1' or @val='true']]/t")
+      score = sheet.elements["//c[@r='B2']"]
+
+      assert_equal('A1:B2', table.root.attributes['ref'])
+      assert_equal(['Smith', ', Emma'], name.get_elements('r/t').map(&:text))
+      assert_equal(['Smith'], bold_text.map(&:text))
+      assert_includes([nil, 'n'], score.attributes['t'])
+      assert_equal('85', score.elements['v'].text)
+    end
   end
 
   def test_plain_string_does_not_share_an_entry_with_identical_rich_markup
