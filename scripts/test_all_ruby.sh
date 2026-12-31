@@ -27,8 +27,13 @@ while IFS= read -r version; do
 
     start=$SECONDS
 
-    if RBENV_VERSION="$version" rbenv exec bundle exec rake \
-        2>&1 | tee "$log_dir/ruby-${version}.log"; then
+    if {
+        export RBENV_VERSION="$version"
+        export BUNDLE_FROZEN=true
+
+        echo "--- Installing dependencies ---"
+        rbenv exec bundle install && rbenv exec bundle exec rake
+    } 2>&1 | tee "$log_dir/ruby-${version}.log"; then
 
         status="PASS"
         passed=$((passed + 1))
