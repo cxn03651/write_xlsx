@@ -1003,7 +1003,8 @@ Historical release dates and version numbers are retained from the original Chan
 
 - initial release
 
-[Unreleased]: https://github.com/cxn03651/write_xlsx/compare/v1.16.0...HEAD
+[Unreleased]: https://github.com/cxn03651/write_xlsx/compare/v1.16.1...HEAD
+[1.16.1]: https://github.com/cxn03651/write_xlsx/compare/v1.16.0...v1.16.1
 [1.16.0]: https://github.com/cxn03651/write_xlsx/compare/v1.15.8...v1.16.0
 [1.15.8]: https://github.com/cxn03651/write_xlsx/compare/v1.15.7...v1.15.8
 [1.15.7]: https://github.com/cxn03651/write_xlsx/compare/v1.15.6...v1.15.7
