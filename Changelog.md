@@ -17,7 +17,7 @@ Historical release dates and version numbers are retained from the original Chan
 - Fix `num_format: '0'` to use Excel's built-in integer
   display format instead of General, including in
   conditional formatting.
-  Thanks to @conorbronsdon. ([#140])
+  Thanks to @conorbronsdon. ([#140](https://github.com/cxn03651/write_xlsx/pull/140))
 
 ## [1.16.0] - 2026-12-29
 
@@ -35,7 +35,7 @@ Historical release dates and version numbers are retained from the original Chan
 - Add length checks for custom property names, data validation strings and hyperlink
   tooltips.
 - Note: false is now written as an Excel boolean FALSE instead of a blank cell. Use nil
-  for blank cells. Thanks to Claniel. (PR #139, fixes #125)
+  for blank cells. Thanks to Claniel. (PR [#139](https://github.com/cxn03651/write_xlsx/pull/139), fixes [#125](https://github.com/cxn03651/write_xlsx/issues/125))
 
 ### Fixed
 
@@ -58,14 +58,14 @@ Historical release dates and version numbers are retained from the original Chan
 
 - Fix an issue where calling `outline_settings()` incorrectly hid the outline symbols
   regardless of the visible setting. Also fix the handling of 0 for the `auto_style`
-  parameter. (#124, #138) Thanks to @thekuddlekoala.
+  parameter. ([#124](https://github.com/cxn03651/write_xlsx/issues/124), [#138](https://github.com/cxn03651/write_xlsx/pull/138)) Thanks to @thekuddlekoala.
 
 ## [1.15.7] - 2026-12-24
 
 ### Changed
 
 - Improve performance when positioning comments, images, charts, shapes and buttons by
-  caching cumulative row and column offsets. (#133, #137) Thanks to @vikashagarwal.
+  caching cumulative row and column offsets. ([#133](https://github.com/cxn03651/write_xlsx/issues/133), [#137](https://github.com/cxn03651/write_xlsx/pull/137)) Thanks to @vikashagarwal.
 
 ### Fixed
 
@@ -77,8 +77,8 @@ Historical release dates and version numbers are retained from the original Chan
 ### Changed
 
 - Improve performance when writing large numbers of hyperlinks by maintaining a running
-  count instead of recounting all existing hyperlinks on each `write_url()` call. (#132,
-  #136) Thanks to @vikashagarwal.
+  count instead of recounting all existing hyperlinks on each `write_url()` call. ([#132](https://github.com/cxn03651/write_xlsx/issues/132),
+  [#136](https://github.com/cxn03651/write_xlsx/pull/136)) Thanks to @vikashagarwal.
 
 ## [1.15.5] - 2026-12-10
 
@@ -100,7 +100,7 @@ Historical release dates and version numbers are retained from the original Chan
 - Improve temporary directory cleanup, including failed close operations, garbage
   collection, forked processes, and changes to the current working directory.
 - In optimization mode, `set_tempdir()` must now be called before adding the first
-  worksheet. (#135) Thanks to @mgruner.
+  worksheet. ([#135](https://github.com/cxn03651/write_xlsx/pull/135)) Thanks to @mgruner.
 
 ### Fixed
 
@@ -118,7 +118,7 @@ Historical release dates and version numbers are retained from the original Chan
 ### Fixed
 
 - Fix an issue where different control characters in the same shared string were all
-  escaped using the code point of the first control character. (#134)
+  escaped using the code point of the first control character. ([#134](https://github.com/cxn03651/write_xlsx/issues/134))
 
 ## [1.15.2] - 2026-12-08
 
@@ -128,7 +128,7 @@ Historical release dates and version numbers are retained from the original Chan
   Enable it with `WriteXLSX.new(path, optimization: true)` or call
   `workbook.set_optimization` before adding the first worksheet. In this mode, write
   data in ascending row order. Flushed rows cannot be modified, and `add_table` is
-  unavailable. (#130, #131) Thanks to @mgruner and @dai199.
+  unavailable. ([#130](https://github.com/cxn03651/write_xlsx/issues/130), [#131](https://github.com/cxn03651/write_xlsx/pull/131)) Thanks to @mgruner and @dai199.
 
 ## [1.15.1] - 2026-09-16
 
@@ -220,7 +220,7 @@ Historical release dates and version numbers are retained from the original Chan
 
 ### Fixed
 
-- Fixed issue #110. Redefining costant Struct::ColInfo
+- Fixed issue [#110](https://github.com/cxn03651/write_xlsx/issues/110). Redefining costant Struct::ColInfo
 
 ## [1.11.0] - 2023-05-06
 
@@ -249,14 +249,14 @@ Historical release dates and version numbers are retained from the original Chan
 
 ### Fixed
 
-- Fixed issue #104. `Worksheet#write` Ruby 3.2 removed `Object#=~` making it impossible
+- Fixed issue [#104](https://github.com/cxn03651/write_xlsx/issues/104). `Worksheet#write` Ruby 3.2 removed `Object#=~` making it impossible
   to write Date objects
 
 ## [1.10.1] - 2023-01-31
 
 ### Fixed
 
-- Fixed PR #99. Remove range `[1..]` style to work on Ruby 2.5.
+- Fixed PR [#99](https://github.com/cxn03651/write_xlsx/pull/99). Remove range `[1..]` style to work on Ruby 2.5.
 
 ## [1.10.0] - 2023-01-29
 
@@ -272,7 +272,7 @@ Historical release dates and version numbers are retained from the original Chan
 
 ### Fixed
 
-- Fixed issue #92. `Worksheet#write` raises with Time instance token.
+- Fixed issue [#92](https://github.com/cxn03651/write_xlsx/issues/92). `Worksheet#write` raises with Time instance token.
 
 ## [1.09.4] - 2022-09-02
 
@@ -288,13 +288,13 @@ Historical release dates and version numbers are retained from the original Chan
 
 ### Fixed
 
-- Fixed issue #47. Dealing with NAN
+- Fixed issue [#47](https://github.com/cxn03651/write_xlsx/issues/47). Dealing with NAN
 
 ## [1.09.2] - 2022-02-14
 
 ### Fixed
 
-- Fixed issue #79. `Worksheet#write` calls the write_number when multi-line string has a
+- Fixed issue [#79](https://github.com/cxn03651/write_xlsx/issues/79). `Worksheet#write` calls the write_number when multi-line string has a
   line with only numbers.
 
 ## [1.09.1] - 2021-11-27
@@ -580,19 +580,19 @@ Historical release dates and version numbers are retained from the original Chan
 
 ### Changed
 
-- apply pull-request #59 and #60
+- apply pull-request [#59](https://github.com/cxn03651/write_xlsx/pull/59) and [#60](https://github.com/cxn03651/write_xlsx/pull/60)
 
 ## [0.85.8] - 2020-09-03
 
 ### Changed
 
-- apply pull-request #58 and #52
+- apply pull-request [#58](https://github.com/cxn03651/write_xlsx/pull/58) and [#52](https://github.com/cxn03651/write_xlsx/pull/52)
 
 ## [0.85.7] - 2019-06-20
 
 ### Changed
 
-- apply pull-request #26
+- apply pull-request [#26](https://github.com/cxn03651/write_xlsx/pull/26)
 
 ## [0.85.6] - 2019-02-10
 
@@ -616,13 +616,13 @@ Historical release dates and version numbers are retained from the original Chan
 
 ### Fixed
 
-- Fix hide first sheet problem #37
+- Fix hide first sheet problem [#37](https://github.com/cxn03651/write_xlsx/issues/37)
 
 ## [0.85.2] - 2017-11-05
 
 ### Fixed
 
-- Fix frozen string litterals problems #30
+- Fix frozen string litterals problems [#30](https://github.com/cxn03651/write_xlsx/pull/30)
 
 ## [0.85.1] - 2017-05-19
 
@@ -716,13 +716,13 @@ Historical release dates and version numbers are retained from the original Chan
 
 ### Fixed
 
-- Fix for issue #16.
+- Fix for issue [#16](https://github.com/cxn03651/write_xlsx/issues/16).
 
 ## [0.77.1] - 2014-07-02
 
 ### Fixed
 
-- Fix for issue #14. thanks leonid-pavlov.
+- Fix for issue [#14](https://github.com/cxn03651/write_xlsx/pull/14). thanks leonid-pavlov.
 
 ## [0.77.0] - 2014-05-12
 
@@ -744,13 +744,13 @@ Historical release dates and version numbers are retained from the original Chan
 
 ### Fixed
 
-- Fix for issue #8
+- Fix for issue [#8](https://github.com/cxn03651/write_xlsx/issues/8)
 
 ## [0.76.1] - 2014-03-21
 
 ### Fixed
 
-- Fix for issue #7
+- Fix for issue [#7](https://github.com/cxn03651/write_xlsx/issues/7)
 
 ## [0.76.0] - 2014-01-31
 
