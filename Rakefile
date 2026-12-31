@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "date"
+require 'open3'
+require 'rbconfig'
 
 # Register the check before Bundler adds its release prerequisities.
 task release: :check_changelog # rubocop:disable Rake/Desc
@@ -22,7 +24,7 @@ RuboCop::RakeTask.new
 task default: %i[test rubocop]
 
 desc 'Run tests on all Ruby versions installed via rbenv'
-task test_all_ruby: [:update_changelog_links, :check_changelog] do
+task test_all_ruby: %i[update_changelog_links check_changelog] do
   Bundler.with_unbundled_env do
     sh 'bash scripts/test_all_ruby.sh'
   end
@@ -64,7 +66,6 @@ task :check_changelog do
   puts "Changelog.md: release header and comparison links OK (#{version} - #{date})"
 end
 
-
 def changelog_release_links(text)
   versions = text.scan(
     /^## \[([^\]]+)\] - \d{4}-\d{2}-\d{2}$/
@@ -82,11 +83,16 @@ def changelog_release_links(text)
   }
 end
 
-
-desc 'Update release comparison links in Changelog.md'
+desc 'Update comparison and issue links in Changelog.md'
 task :update_changelog_links do
-  path  = File.join(__dir__, 'Changelog.md')
-  text  = File.read(path)
+  path   = File.join(__dir__, 'Changelog.md')
+  script = File.join(__dir__, 'scripts/link_changelog_issues.rb')
+
+  # Convert issue and pull request references to Markdown links.
+  text, status = Open3.capture2(RbConfig.ruby, script, path)
+
+  abort 'Changelog.md: failed to update issue links' unless status.success?
+
   links = changelog_release_links(text)
   lines = text.lines
 
@@ -101,7 +107,12 @@ task :update_changelog_links do
 
   lines[index, 1] = links.map { |label, url| "#{label} #{url}\n" }
 
-  File.write(path, lines.join)
+  updated = lines.join
 
-  puts 'Changelog.md: comparison links updated'
+  if updated == File.read(path)
+    puts 'Changelog.md: links are already up to date'
+  else
+    File.write(path, updated)
+    puts 'Changelog.md: comparison and issue links updated'
+  end
 end
