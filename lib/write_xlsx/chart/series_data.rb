@@ -112,7 +112,7 @@ module Writexlsx
       #
       def add_axis_ids(params) # :nodoc:
         if ptrue?(params[:primary_axes])
-          @axis_ids  += ids
+          @axis_ids  += ids  # rubocop:disable Layout/SpaceAroundOperators
         else
           @axis2_ids += ids
         end
