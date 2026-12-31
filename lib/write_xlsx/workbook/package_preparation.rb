@@ -50,7 +50,10 @@ module Writexlsx
         # Store the xlsx component files with the temp dir name removed.
         ZipFileUtils.zip(package_dir, filename)
 
-        IO.copy_stream(filename, fileobj) if fileobj
+        if fileobj
+          fileobj.binmode if fileobj.respond_to?(:binmode)
+          IO.copy_stream(filename, fileobj)
+        end
       ensure
         remove_work_dir
       end

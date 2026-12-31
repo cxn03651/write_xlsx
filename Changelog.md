@@ -7,6 +7,11 @@ Historical release dates and version numbers are retained from the original Chan
 
 ## [Unreleased]
 
+### Fixed
+
+- Ensure binary-mode output when writing workbooks to IO objects,
+  fixing compatibility with rubyzip 3.10.2 when using `StringIO`.
+
 ## [1.16.0] - 2026-12-29
 
 ### Added
