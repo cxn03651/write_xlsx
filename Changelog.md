@@ -12,6 +12,11 @@ Historical release dates and version numbers are retained from the original Chan
 - Ensure binary-mode output when writing workbooks to IO objects,
   fixing compatibility with rubyzip 3.10.2 when using `StringIO`.
 
+- Fix `num_format: '0'` to use Excel's built-in integer
+  display format instead of General, including in
+  conditional formatting.
+  Thanks to @conorbronsdon. ([#140])
+
 ## [1.16.0] - 2026-12-29
 
 ### Added
