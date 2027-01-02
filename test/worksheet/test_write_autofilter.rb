@@ -279,4 +279,17 @@ class TestWriteAutofilter < Minitest::Test
 
     assert_equal(expected, result)
   end
+
+  def test_write_auto_filter_with_filter_number_or_string
+    filter = 'x == North or x == 2000'
+
+    worksheet = @workbook.add_worksheet('Sheet1')
+    worksheet.autofilter('A1:D51')
+    worksheet.filter_column('A', filter)
+    worksheet.__send__('write_auto_filter')
+    result = worksheet.instance_variable_get(:@writer).string
+    expected = '<autoFilter ref="A1:D51"><filterColumn colId="0"><filters><filter val="2000"/><filter val="North"/></filters></filterColumn></autoFilter>'
+
+    assert_equal(expected, result)
+  end
 end

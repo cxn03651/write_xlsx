@@ -33,4 +33,20 @@ class TestWriteFilters < Minitest::Test
 
     assert_equal(expected, result)
   end
+
+  def test_write_filters_numbers_and_strings
+    @worksheet.__send__('write_filters', 'North', 10, 'East', 9.5)
+    result = @worksheet.instance_variable_get(:@writer).string
+    expected = '<filters><filter val="9.5"/><filter val="10"/><filter val="East"/><filter val="North"/></filters>'
+
+    assert_equal(expected, result)
+  end
+
+  def test_write_filters_numbers_in_numerical_order
+    @worksheet.__send__('write_filters', 100, 10, 9)
+    result = @worksheet.instance_variable_get(:@writer).string
+    expected = '<filters><filter val="9"/><filter val="10"/><filter val="100"/></filters>'
+
+    assert_equal(expected, result)
+  end
 end
