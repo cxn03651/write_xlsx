@@ -612,7 +612,9 @@ module Writexlsx
         else
           # General case.
           @writer.tag_elements('filters', attributes) do
-            non_blanks.sort.each { |filter| write_filter(filter) }
+            # Numbers and strings can't be compared, so write the numbers first.
+            sorted = non_blanks.sort_by { |filter| filter.is_a?(Numeric) ? [0, filter] : [1, filter.to_s] }
+            sorted.each { |filter| write_filter(filter) }
           end
         end
       end
